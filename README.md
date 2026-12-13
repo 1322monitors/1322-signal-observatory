@@ -55,9 +55,31 @@ def delivery_ms(tweet_id: str) -> int:
 
 A retweet or quote has its own id, so the decode times the retweet or quote itself. Your own network distance from the 1322 WebSocket adds its own time.
 
+### Runnable client-side benchmark scripts
+
+This repository includes ready-to-run verifiers that connect to your own 1322 X WebSocket (`normal` or `ultimate` lane) and print `min`, `p25`, `p50`, `p75`, `p95`, `p99`, and `max` latency directly from X's Snowflake timestamps (with optional JSON/CSV export). Make sure your host clock is NTP-synced before running.
+
+**Node.js 22+ (zero dependencies):**
+
+```bash
+X_API_KEY="your_1322_x_api_key" DURATION_SEC=300 OUT_JSON=bench.json node benchmark-x.mjs
+
+# X Ultimate selected accounts:
+X_API_KEY="your_1322_ultimate_key" LANE=ultimate DURATION_SEC=300 node benchmark-x.mjs
+```
+
+**Python 3.9+:**
+
+```bash
+pip install "websockets>=13"
+X_API_KEY="your_1322_x_api_key" DURATION_SEC=300 python benchmark-x.py
+```
+
 ## Try it on your accounts
 
-A one-day evaluation is available on request, reviewed by the team, no card: https://1322.io/trial
+- Inspect sanitized event payloads across all 8 sources without a key on the 60s-delayed public sandbox: https://1322.io/sandbox
+- Wire a consumer from Claude Code, Cursor, or Codex via the public MCP server (`https://1322.io/mcp`): https://1322.io/agents
+- Measure live delivery on your own accounts: A one-day evaluation is available on request, reviewed by the team, no card: https://1322.io/trial
 
 ## Related
 
